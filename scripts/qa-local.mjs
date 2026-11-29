@@ -39,10 +39,11 @@ try {
       assert.ok(html.includes(`hreflang="zh-CN" href="https://imagec.xin${zh}"`));
       assert.ok(html.includes(`hreflang="en" href="https://imagec.xin${en}"`));
       assert.ok(html.includes(`hreflang="x-default" href="https://imagec.xin${zh}"`));
+      assert.doesNotMatch(html, /class="pilot-language"/);
       if (route === en) {
         assert.match(html, /<html lang="en"/);
         assert.ok(html.includes(`>${englishHeading}</h1>`));
-        assert.ok(html.includes(`href="${zh}" lang="zh-CN"`));
+
       }
     }
     const redirect = await fetch(origin + en + ".html?ref=qa", { redirect: "manual" });
@@ -138,10 +139,12 @@ try {
   const englishCompressed = await download("#download");
   assert.ok(englishCompressed.length < Buffer.from(source, "base64").length);
   assert.equal(englishCompressed.subarray(0, 4).toString("hex"), "89504e47");
-  await page.locator('[data-pilot-language="zh"]').click();
+  assert.equal(await page.locator(".pilot-language").count(), 0);
+  await go("/compress");
+  assert.equal(await page.locator(".pilot-language").count(), 0);
   assert.equal(new URL(page.url()).pathname, "/compress");
   assert.equal(await page.locator("html").getAttribute("lang"), "zh");
-  console.log(`PASS English compression and Chinese link (${Buffer.from(source, "base64").length} → ${englishCompressed.length} bytes)`);
+  console.log(`PASS English compression and clean page layout (${Buffer.from(source, "base64").length} → ${englishCompressed.length} bytes)`);
 
   await go("/batch");
   await page.locator("#file").setInputFiles([file("one.png"), file("two.png"), file("broken.png", Buffer.from("invalid"))]);

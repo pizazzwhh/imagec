@@ -424,12 +424,6 @@
     }
     if (!favUiBound) {
       favUiBound = true;
-      var languageLink = document.querySelector('[data-pilot-language]');
-      if (languageLink && languageLink.dataset.pilotLanguage) {
-        languageLink.addEventListener('click', function () {
-          try { localStorage.setItem('language', languageLink.dataset.pilotLanguage); } catch (e) {}
-        });
-      }
       var sel = document.getElementById("langSelect");
       if (sel) {
         sel.addEventListener("change", function () {

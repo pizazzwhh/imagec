@@ -2106,8 +2106,7 @@ html:lang(en) .tool-guide:lang(en) { display: block; }
 .tool-guide p { margin: 0; }
 .tool-guide p + p { margin-top: 8px; }
 .tool-guide ul { margin: 8px 0 0; padding-inline-start: 20px; }
-.tool-guide a, .pilot-language a { text-decoration: underline; }
-.pilot-language { margin-top: var(--space-5); }
+.tool-guide a { text-decoration: underline; }
 
 .exportNote { color: var(--ink-2); font-size: var(--fs-sm); }
 

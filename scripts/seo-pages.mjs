@@ -113,13 +113,6 @@ function render(source, page, language, cards, chrome) {
     setText(node, JSON.stringify(model));
   }
 
-  for (const node of nodes.filter((node) => attr(node, 'data-pilot-language') !== undefined)) {
-    const isEnglish = language === 'en';
-    setAttr(node, 'href', page[isEnglish ? 'zh' : 'en']);
-    setAttr(node, 'lang', isEnglish ? 'zh-CN' : 'en');
-    setAttr(node, 'data-pilot-language', isEnglish ? 'zh' : 'en');
-    setText(node, isEnglish ? '简体中文' : 'English');
-  }
   if (language === 'en') {
     for (const node of nodes.filter((node) => ['brand', 'logo'].includes(attr(node, 'class')) && attr(node, 'href') === '/')) {
       setAttr(node, 'href', '/en');
