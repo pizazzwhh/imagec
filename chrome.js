@@ -491,7 +491,7 @@
     icp.href = "https://beian.miit.gov.cn/";
     icp.target = "_blank";
     icp.rel = "noopener noreferrer";
-    icp.textContent = "ICP备案号申请中";
+    icp.textContent = "粤ICP备2026207434号-1";
     icpWrap.appendChild(icp);
     footer.appendChild(line);
     footer.appendChild(row);
